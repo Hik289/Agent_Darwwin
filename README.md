@@ -241,7 +241,7 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 ```bibtex
 @misc{agentspecies2026reproductiveisolation,
   title  = {Detectable Reproductive Isolation in LLM Agent Populations Requires Hard Interface Incompatibility},
-  author = {Anonymous Authors},
+  author = {Xinyuan Song},
   year   = {2026},
   note   = {Preprint}
 }
