@@ -1,8 +1,8 @@
+<div align="center">
+
 <h1 align="center">Agent Species</h1>
 
-<p align="center">
-  <strong>Detectable Reproductive Isolation in LLM Agent Populations Requires Hard Interface Incompatibility</strong>
-</p>
+<h3 align="center">Detectable Reproductive Isolation in LLM Agent Populations Requires Hard Interface Incompatibility</h3>
 
 <p align="center">Anonymous Authors</p>
 
@@ -11,21 +11,31 @@
   <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB.svg" alt="Python 3.11+"></a>
 </p>
 
+<p align="center">
+  <a href="#-key-findings"><b>Key Findings</b></a> &nbsp;·&nbsp;
+  <a href="#-reproductive-compatibility-assay"><b>Reproductive Compatibility Assay</b></a> &nbsp;·&nbsp;
+  <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;·&nbsp;
+  <a href="#-main-llm-experiments"><b>Main LLM Experiments</b></a> &nbsp;·&nbsp;
+  <a href="#-citation"><b>Citation</b></a>
+</p>
+
+</div>
+
 This repository contains the code release for **Detectable Reproductive Isolation in LLM Agent Populations Requires Hard Interface Incompatibility**. The project asks whether evolving modular LLM-agent populations form species-like reproductive boundaries, measured by the viability of real hybrid offspring rather than by behavior clusters alone.
 
 The headline result is cautious and mechanistic: ecological specialization can appear without reproductive isolation. Detectable agent "species" emerge only when hard interface incompatibilities make cross-lineage hybrids low-viability.
 
-## At A Glance
+## 📌 At A Glance
 
 | Artifact review question | Entry point |
-| --- | --- |
-| Research question | Can evolving LLM-agent populations form species-like boundaries that are detectable through offspring viability? |
-| Core method | The code measures reproductive compatibility between modular agents and clusters populations through compatibility graphs. |
-| Included artifacts | Synthetic evolution experiments, RCC analysis, benchmark adapters, and post-hoc plotting scripts. |
-| Fast validation | `python -m pytest experiments/tests -q` |
-| Paper-scale reproduction | Synthetic validation scripts in `experiments/synthetic/`, followed by the LLM-agent runs described below. |
+| :-- | :-- |
+| **Research question** | Can evolving LLM-agent populations form species-like boundaries that are detectable through offspring viability? |
+| **Core method** | The code measures reproductive compatibility between modular agents and clusters populations through compatibility graphs. |
+| **Included artifacts** | Synthetic evolution experiments, RCC analysis, benchmark adapters, and post-hoc plotting scripts. |
+| **Fast validation** | `python -m pytest experiments/tests -q` |
+| **Paper-scale reproduction** | Synthetic validation scripts in `experiments/synthetic/`, followed by the LLM-agent runs described below. |
 
-## Key Findings
+## ✨ Key Findings
 
 - **Synthetic EST validation.** Epistatic load predicts hybrid fitness loss with `R^2 = 0.989`, and the critical-complexity scaling law tracks empirical thresholds with `r = 0.985`.
 - **Positive control succeeds.** Hand-seeded rigid interface incompatibility reaches `RII = 1.0` at multiple checkpoints across a 20-generation trajectory.
@@ -33,7 +43,7 @@ The headline result is cautious and mechanistic: ecological specialization can a
 - **No individual super-agent.** Per-agent multi-niche evaluation finds zero individual super-agents across 480 agent-checkpoints.
 - **Fine-grained RCC reveals bistability.** After generation 12, hard-interface mild evolution alternates between HOT and cold spectral states; HOT detections occur in 43% of checkpoints with mean HOT `RII ~= 0.97`.
 
-## Synthetic Agent Evolution Testbed
+## 🧬 Synthetic Agent Evolution Testbed
 
 <p align="center">
   <img src="assets/figure1_saet_loop.png" alt="SAET evolutionary loop for modular LLM-agent populations." width="80%">
@@ -41,7 +51,7 @@ The headline result is cautious and mechanistic: ecological specialization can a
 
 SAET evolves populations of **Modular Agent Genomes (MAGs)** across planning, long-context memory, and retrieval-style niches. It supports mutation, typed subgraph crossover, niche evaluation, parent selection, and explicit reproductive-compatibility measurement.
 
-## Reproductive Compatibility Assay
+## 🔬 Reproductive Compatibility Assay
 
 <p align="center">
   <img src="assets/figure2_rcm_construction.png" alt="Reproductive Compatibility Matrix construction from parent pairs, hybrids, viability scores, and RII." width="80%">
@@ -55,7 +65,7 @@ For ordered parent pairs `(i, j)`, the system samples hybrid offspring through t
 
 **Reproductive Compatibility Clustering (RCC)** turns the RCM into weighted graphs, searches for clusters with high within-cluster and low between-cluster compatibility, tracks clusters through time, and validates species calls with persistence and niche-distance filters.
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 Agent_Darwwin/
@@ -82,7 +92,7 @@ Agent_Darwwin/
 
 Generated outputs are written to `results/`, `paper/data/`, or local figure folders and are ignored by git.
 
-## Quick Start
+## 🚀 Quick Start
 
 ### Installation
 
@@ -100,7 +110,7 @@ pip install -r requirements.txt
 
 The synthetic experiments run locally. The LLM-agent experiments additionally require an OpenAI-compatible chat-completions endpoint and external benchmark assets.
 
-## API Configuration
+## 🔑 API Configuration
 
 Copy the environment template and fill in your credentials:
 
@@ -126,7 +136,7 @@ LLM_MODEL=YOUR_MODEL_NAME
 
 The client reads these variables in [`experiments/core/llm_client.py`](experiments/core/llm_client.py). Using another OpenAI-compatible model should be treated as a new experimental condition.
 
-## External Benchmark Assets
+## 💾 External Benchmark Assets
 
 This release includes code, founder genomes, and analysis scripts, but not large external benchmark repositories or raw API result caches. Place external assets under `data/` before running the full LLM experiments:
 
@@ -140,7 +150,7 @@ data/
 
 The API-free synthetic experiments do not require these assets.
 
-## Quick Checks
+## ✅ Quick Checks
 
 Run the smoke test:
 
@@ -158,7 +168,7 @@ python experiments/synthetic/run_exp6_dynamics.py
 
 These commands write JSON summaries under `results/`.
 
-## Main LLM Experiments
+## 🧪 Main LLM Experiments
 
 Run commands from the repository root.
 
@@ -213,7 +223,7 @@ python experiments/exp1_cell3_v17.py \
   --progress results/fine_rcc_progress.json
 ```
 
-## Paper Analysis Scripts
+## 📈 Paper Analysis Scripts
 
 Post-hoc analysis scripts live in [`paper_analysis/`](paper_analysis/). They expect completed result JSON files in `results/` or `paper/data/results_cache/`.
 
@@ -225,18 +235,18 @@ python paper_analysis/b3_plot_v2.py
 python paper_analysis/b2_bistability.py
 ```
 
-## Artifact Notes
+## 📦 Artifact Notes
 
 Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment files, smoke checks, data boundaries, and paper-scale entry points.
 
-## Reproducibility Notes
+## 🔁 Reproducibility Notes
 
 - **Release.** Source code, configuration files, and runnable entry points are tracked here.
 - **Runs.** Start with the smoke or quick-start commands before full grids; record commit hash, Python version, model/backend identifiers, seeds, and command-line arguments.
 - **Data.** Large datasets, benchmark downloads, generated outputs, and API keys are not tracked. Use the data/configuration notes above to recreate or point to local copies.
 - **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
 
-## Citation
+## 📝 Citation
 
 ```bibtex
 @misc{agentspecies2026reproductiveisolation,
@@ -247,6 +257,6 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 }
 ```
 
-## License
+## 📜 License
 
 The code is released under the MIT License. See [`LICENSE`](LICENSE).
